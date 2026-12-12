@@ -2,6 +2,8 @@
 // Writes one line to /output/entry.txt, then reads it back and checks it.
 // This file is the whole entry: the advice lives in advice.ts and this runner
 // validates it, writes it and confirms what the filesystem actually holds.
+// It runs under Node 22 with type stripping, so it uses node:fs only.
+import { readFileSync, writeFileSync } from "node:fs";
 import { buildLine, LIMIT } from "./advice.ts";
 
 function outDir(): string {
@@ -27,9 +29,9 @@ const text = buildLine();
 assertLine(text);
 
 const target = `${outDir()}/entry.txt`;
-await Bun.write(target, text);
+writeFileSync(target, text);
 
-const readBack = await Bun.file(target).text();
+const readBack = readFileSync(target, "utf8");
 if (readBack !== text) {
   throw new Error(`read-back differs: ${JSON.stringify(readBack)}`);
 }

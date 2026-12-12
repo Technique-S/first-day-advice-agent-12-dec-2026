@@ -1,0 +1,7 @@
+{
+  "name": "first-day-advice-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Writes one line of first-day advice for a brand-new AI agent to /output/entry.txt."
+}
